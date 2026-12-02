@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#DCE8F2">
+  <title>العروسة</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;700;800&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="stage-page">
+  <header class="top">
+    <h1 class="brand" data-name>لولو</h1>
+    <a href="dashboard.html">لوحة التحكم</a>
+  </header>
+
+  <main class="stage">
+    <div class="arch" aria-hidden="true"></div>
+    <div class="doll-wrap" id="doll"></div>
+  </main>
+
+  <footer class="bar">
+    <p class="hint">اضغط على وشها أو إيديها، أو حرّك الماوس وهي هتبصلك.</p>
+    <div class="actions">
+      <button class="pill" data-act="wave" type="button">لوّحي</button>
+      <button class="pill" data-act="giggle" type="button">اضحكي</button>
+      <button class="pill" data-act="kiss" type="button">بوسة</button>
+      <button class="pill" data-act="wow" type="button">اتفاجئي</button>
+      <button class="pill" id="sleepBtn" type="button" aria-pressed="false">نامي</button>
+    </div>
+  </footer>
+
+  <script src="doll.js"></script>
+  <script>
+    var doll = new Doll(document.getElementById('doll'), { interactive: true, pointer: true });
+
+    function refresh() {
+      document.querySelectorAll('[data-name]').forEach(function (n) { n.textContent = doll.state.name; });
+      document.title = doll.state.name;
+      var sb = document.getElementById('sleepBtn');
+      sb.setAttribute('aria-pressed', String(doll.state.sleeping));
+      sb.textContent = doll.state.sleeping ? 'اصحي' : 'نامي';
+    }
+    doll.onState = refresh;
+    refresh();
+
+    document.querySelectorAll('[data-act]').forEach(function (b) {
+      b.addEventListener('click', function () { doll.play(b.dataset.act); });
+    });
+    document.getElementById('sleepBtn').addEventListener('click', function () { doll.play('sleep'); });
+
+    /* اختصارات الكيبورد */
+    var keys = { w: 'wave', g: 'giggle', k: 'kiss', o: 'wow', c: 'cry', b: 'blink', s: 'sleep' };
+    window.addEventListener('keydown', function (e) {
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      var a = keys[e.key.toLowerCase()];
+      if (a) doll.play(a);
+    });
+  </script>
+</body>
+</html>
