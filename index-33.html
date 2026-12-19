@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#DCE8F2">
+  <title>دودو</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;700;800&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="app">
+
+  <header class="top">
+    <h1 class="brand" data-name>دودو</h1>
+  </header>
+
+  <!-- زرار الترس: فوق يمين -->
+  <button class="gear" id="gear" type="button" aria-label="لوحة التحكم" aria-expanded="false" aria-controls="drawer" title="لوحة التحكم">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/>
+      <circle cx="12" cy="12" r="3"/>
+    </svg>
+  </button>
+
+  <main class="stage">
+    <div class="arch" aria-hidden="true"></div>
+    <div class="doll-wrap" id="doll"></div>
+    <div class="bubble" id="bubble" hidden role="status" aria-live="polite"><p id="bubbleText"></p></div>
+  </main>
+
+  <footer class="bar">
+    <form class="chat-form" id="chatForm" autocomplete="off">
+      <button class="mic" id="mic" type="button" aria-label="كلّميها بالصوت" aria-pressed="false" hidden>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>
+        </svg>
+      </button>
+      <input id="chatInput" type="text" placeholder="اكتب لدودو..." enterkeyhint="send" aria-label="رسالتك">
+      <button class="send" id="send" type="submit">ابعت</button>
+    </form>
+    <div class="actions">
+      <button class="pill" data-act="nod" type="button">أيوه</button>
+      <button class="pill" data-act="shake" type="button">لأ</button>
+      <button class="pill" data-act="giggle" type="button">اضحكي</button>
+      <button class="pill" data-act="kiss" type="button">بوسة</button>
+      <button class="pill js-sleep" type="button" aria-pressed="false">نامي</button>
+    </div>
+  </footer>
+
+  <!-- ============ لوحة التحكم ============ -->
+  <aside class="drawer" id="drawer" aria-hidden="true" aria-label="لوحة التحكم" inert>
+    <h2 class="drawer-title">لوحة تحكم <span data-name>دودو</span></h2>
+    <p class="sub">كل تغيير بيظهر على الشخصية على طول.</p>
+
+    <section class="sec">
+      <h2>حركات</h2>
+      <div class="big-actions">
+        <button class="pill" type="button" data-act="nod">أيوه</button>
+        <button class="pill" type="button" data-act="shake">لأ</button>
+        <button class="pill" type="button" data-act="giggle">اضحكي</button>
+        <button class="pill" type="button" data-act="kiss">بوسة</button>
+        <button class="pill" type="button" data-act="wave">لوّحي</button>
+        <button class="pill" type="button" data-act="wow">اتفاجئي</button>
+        <button class="pill" type="button" data-act="cry">عيطي</button>
+        <button class="pill" type="button" data-act="blink">رمشة</button>
+        <button class="pill js-sleep" type="button" aria-pressed="false">نامي</button>
+      </div>
+      <label class="check"><input type="checkbox" id="follow"> تبص ناحية الماوس</label>
+      <label class="check"><input type="checkbox" id="autoBlink"> رمشة تلقائية</label>
+    </section>
+
+    <section class="sec">
+      <h2>الذكاء الاصطناعي</h2>
+      <label class="field"><span>مصدر الردود</span>
+        <select id="provider">
+          <option value="free">مجاني (من غير مفتاح)</option>
+          <option value="claude">Claude (بمفتاحك)</option>
+        </select></label>
+      <label class="field" id="keyRow" hidden><span>مفتاح Claude API</span>
+        <input type="password" id="apiKey" placeholder="sk-ant-..." autocomplete="off" spellcheck="false"></label>
+      <p class="note" id="keyNote" hidden>المفتاح بيتحفظ في متصفحك إنت بس. ماتكتبوش جوه ملفات الموقع ولا تبعته لحد.</p>
+      <p class="status" id="aiStatus" data-ok="1"></p>
+    </section>
+
+    <section class="sec">
+      <h2>الصوت</h2>
+      <label class="check"><input type="checkbox" id="voice"> تتكلم بصوت</label>
+      <label class="field"><span>نبرة الصوت</span><output id="o_pitch"></output>
+        <input type="range" id="pitch" min="0.8" max="2" step="0.05"></label>
+      <label class="field"><span>سرعة الكلام</span><output id="o_rate"></output>
+        <input type="range" id="rate" min="0.7" max="1.4" step="0.05"></label>
+      <div class="row">
+        <button class="chip" type="button" id="testVoice">جرّب الصوت</button>
+        <button class="chip" type="button" id="clearChat">امسح المحادثة</button>
+      </div>
+      <p class="note">الصوت العربي بيعتمد على جهازك. لو مفيش صوت عربي متسطّب هتتكلم بالنص بس وفمها هيتحرك.</p>
+    </section>
+
+    <section class="sec">
+      <h2>الشكل</h2>
+      <label class="field"><span>الاسم</span>
+        <input type="text" id="name" maxlength="20" autocomplete="off"></label>
+      <div class="sw-group"><p>لون البشرة</p><div class="sws" id="sw_skin"></div></div>
+      <div class="sw-group"><p>لون الشعر</p><div class="sws" id="sw_hair"></div></div>
+      <label class="field"><span>كثافة الشعر</span><output id="o_hairVolume"></output>
+        <input type="range" id="hairVolume" min="0.7" max="1.4" step="0.05"></label>
+      <div class="sw-group"><p>لون العين</p><div class="sws" id="sw_eyeColor"></div></div>
+      <div class="sw-group"><p>لون الهدوم</p><div class="sws" id="sw_outfit"></div></div>
+      <label class="check"><input type="checkbox" id="pattern"> رسومات صغيرة على الهدوم</label>
+      <label class="field"><span>احمرار الخدود</span><output id="o_blush"></output>
+        <input type="range" id="blush" min="0" max="1" step="0.05"></label>
+      <div class="sw-group"><p>لون الخلفية</p><div class="sws" id="sw_bg"></div></div>
+    </section>
+
+    <div class="foot">
+      <button class="pill" type="button" id="reset">رجّع الافتراضي</button>
+    </div>
+  </aside>
+
+  <script src="doll.js"></script>
+  <script src="chat.js"></script>
+  <script>
+  (function () {
+    var $ = function (id) { return document.getElementById(id); };
+    var doll = new Doll($('doll'), { interactive: true, pointer: true });
+    var P = Doll.PALETTES;
+
+    /* ---------- الشات ---------- */
+    var chat = new Chat(doll, {
+      form: $('chatForm'), input: $('chatInput'), mic: $('mic'),
+      bubble: $('bubble'), bubbleText: $('bubbleText'), status: $('aiStatus')
+    });
+
+    /* ---------- فتح / قفل اللوحة ---------- */
+    var gear = $('gear'), drawer = $('drawer');
+    function setOpen(open) {
+      document.body.classList.toggle('open', open);
+      gear.setAttribute('aria-expanded', String(open));
+      drawer.setAttribute('aria-hidden', String(!open));
+      drawer.inert = !open;
+    }
+    gear.addEventListener('click', function () { setOpen(!document.body.classList.contains('open')); });
+    window.addEventListener('keydown', function (e) { if (e.key === 'Escape') setOpen(false); });
+
+    /* ---------- الحركات ---------- */
+    document.querySelectorAll('[data-act]').forEach(function (b) {
+      b.addEventListener('click', function () { doll.play(b.dataset.act); });
+    });
+    document.querySelectorAll('.js-sleep').forEach(function (b) {
+      b.addEventListener('click', function () { doll.play('sleep'); });
+    });
+
+    /* ---------- Sliders / Toggles ---------- */
+    var ranges = ['hairVolume', 'blush'];
+    ranges.forEach(function (k) {
+      $(k).addEventListener('input', function () { var o = {}; o[k] = parseFloat($(k).value); doll.set(o); });
+    });
+    ['follow', 'autoBlink', 'pattern'].forEach(function (k) {
+      $(k).addEventListener('change', function () { var o = {}; o[k] = $(k).checked; doll.set(o); });
+    });
+    $('name').addEventListener('input', function () { doll.set({ name: $('name').value.trim() || 'دودو' }); });
+
+    /* ---------- الألوان ---------- */
+    function swatches(boxId, key) {
+      var box = $(boxId);
+      P[key].forEach(function (c) {
+        var b = document.createElement('button');
+        b.type = 'button'; b.className = 'sw'; b.style.background = c.v;
+        b.title = c.n; b.setAttribute('aria-label', c.n); b.dataset.v = c.v.toLowerCase();
+        b.setAttribute('aria-pressed', 'false');
+        b.addEventListener('click', function () { var o = {}; o[key] = c.v; doll.set(o); });
+        box.appendChild(b);
+      });
+      var inp = document.createElement('input');
+      inp.type = 'color'; inp.className = 'sw-custom'; inp.title = 'لون تاني';
+      inp.setAttribute('aria-label', 'لون تاني');
+      inp.addEventListener('input', function () { var o = {}; o[key] = inp.value; doll.set(o); });
+      box.appendChild(inp);
+    }
+    swatches('sw_skin', 'skin'); swatches('sw_hair', 'hair');
+    swatches('sw_eyeColor', 'eyeColor'); swatches('sw_outfit', 'outfit');
+    Doll.BGS.forEach(function (c, i) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'sw'; b.style.background = c.wall;
+      b.title = c.n; b.setAttribute('aria-label', c.n); b.dataset.i = i; b.setAttribute('aria-pressed', 'false');
+      b.addEventListener('click', function () { doll.set({ bg: i }); });
+      $('sw_bg').appendChild(b);
+    });
+
+    /* ---------- إعدادات الذكاء الاصطناعي والصوت ---------- */
+    function syncAI() {
+      var s = chat.s;
+      $('provider').value = s.provider;
+      $('apiKey').value = s.apiKey || '';
+      var isC = s.provider === 'claude';
+      $('keyRow').hidden = !isC; $('keyNote').hidden = !isC;
+      $('voice').checked = !!s.voice;
+      $('pitch').value = s.pitch; $('o_pitch').textContent = (+s.pitch).toFixed(2);
+      $('rate').value = s.rate; $('o_rate').textContent = (+s.rate).toFixed(2);
+    }
+    $('provider').addEventListener('change', function () {
+      chat.setSettings({ provider: $('provider').value });
+      syncAI();
+      chat.status($('provider').value === 'claude' && !chat.s.apiKey ? 'حط مفتاح Claude الأول.' : '', true);
+    });
+    $('apiKey').addEventListener('input', function () { chat.setSettings({ apiKey: $('apiKey').value.trim() }); });
+    $('voice').addEventListener('change', function () { chat.setSettings({ voice: $('voice').checked }); });
+    $('pitch').addEventListener('input', function () { chat.setSettings({ pitch: parseFloat($('pitch').value) }); syncAI(); });
+    $('rate').addEventListener('input', function () { chat.setSettings({ rate: parseFloat($('rate').value) }); syncAI(); });
+    $('testVoice').addEventListener('click', function () { chat.testVoice(); });
+    $('clearChat').addEventListener('click', function () { chat.clear(); $('bubble').hidden = true; });
+    $('reset').addEventListener('click', function () { doll.reset(); });
+
+    /* ---------- مزامنة الواجهة ---------- */
+    function fmt(v) { return (+v).toFixed(2); }
+    function sync() {
+      var s = doll.state;
+      ranges.forEach(function (k) { $(k).value = s[k]; $('o_' + k).textContent = fmt(s[k]); });
+      ['follow', 'autoBlink', 'pattern'].forEach(function (k) { $(k).checked = !!s[k]; });
+      if (document.activeElement !== $('name')) $('name').value = s.name;
+      document.querySelectorAll('[data-name]').forEach(function (n) { n.textContent = s.name; });
+      document.title = s.name;
+      $('chatInput').placeholder = 'اكتب لـ' + s.name + '...';
+      ['skin', 'hair', 'eyeColor', 'outfit'].forEach(function (k) {
+        var box = $('sw_' + k), cur = String(s[k]).toLowerCase();
+        box.querySelectorAll('.sw').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.v === cur)); });
+        box.querySelector('.sw-custom').value = cur;
+      });
+      document.querySelectorAll('#sw_bg .sw').forEach(function (b) { b.setAttribute('aria-pressed', String(+b.dataset.i === s.bg)); });
+      document.querySelectorAll('.js-sleep').forEach(function (b) {
+        b.setAttribute('aria-pressed', String(s.sleeping));
+        b.textContent = s.sleeping ? 'اصحي' : 'نامي';
+      });
+    }
+    doll.onState = sync;
+    sync(); syncAI();
+
+    /* ---------- ترحيب ---------- */
+    setTimeout(function () {
+      chat.showBubble('أهلاً! أنا ' + doll.state.name + '. اكتبلي أو اضغط على المايك وكلّمني!', 7000);
+      doll.emote('happy');
+      doll.mood.until = performance.now() + 3500;
+    }, 500);
+  })();
+  </script>
+</body>
+</html>
