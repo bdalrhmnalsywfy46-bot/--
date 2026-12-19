@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#DCE8F2">
+  <title>العروسة</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;700;800&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="stage-page">
+
+  <header class="top">
+    <h1 class="brand" data-name>دودو</h1>
+  </header>
+
+  <!-- زرار الترس: فوق يمين -->
+  <button class="gear" id="gear" type="button" aria-label="لوحة التحكم" aria-expanded="false" aria-controls="drawer" title="لوحة التحكم">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/>
+      <circle cx="12" cy="12" r="3"/>
+    </svg>
+  </button>
+
+  <main class="stage">
+    <div class="arch" aria-hidden="true"></div>
+    <div class="doll-wrap" id="doll"></div>
+  </main>
+
+  <footer class="bar">
+    <p class="hint">اضغط عليها أو حرّك الماوس وهي هتلف ناحيتك.</p>
+    <div class="actions">
+      <button class="pill" data-act="nod" type="button">أيوه</button>
+      <button class="pill" data-act="shake" type="button">لأ</button>
+      <button class="pill" data-act="giggle" type="button">اضحكي</button>
+      <button class="pill" data-act="kiss" type="button">بوسة</button>
+      <button class="pill js-sleep" type="button" aria-pressed="false">نامي</button>
+    </div>
+  </footer>
+
+  <!-- ============ لوحة التحكم ============ -->
+  <aside class="drawer" id="drawer" aria-hidden="true" aria-label="لوحة التحكم" inert>
+    <h2 class="drawer-title">لوحة تحكم <span data-name>دودو</span></h2>
+    <p class="sub">كل تغيير بيظهر على العروسة على طول.</p>
+
+    <section class="sec">
+      <h2>حركات</h2>
+      <div class="big-actions">
+        <button class="pill" type="button" data-act="nod">أيوه</button>
+        <button class="pill" type="button" data-act="shake">لأ</button>
+        <button class="pill" type="button" data-act="giggle">اضحكي</button>
+        <button class="pill" type="button" data-act="kiss">بوسة</button>
+        <button class="pill" type="button" data-act="wow">اتفاجئي</button>
+        <button class="pill js-sleep" type="button" aria-pressed="false">نامي</button>
+      </div>
+    </section>
+
+    <section class="sec">
+      <h2>الراس</h2>
+      <div class="pad-wrap">
+        <div class="pad" id="pad" tabindex="0" role="application" aria-label="اتجاه الراس. اسحب أو استخدم الأسهم">
+          <div class="knob" id="knob"></div>
+        </div>
+        <div>
+          <label class="check"><input type="checkbox" id="follow"> تلف ناحية الماوس</label>
+          <label class="check"><input type="checkbox" id="autoBlink"> رمشة تلقائية</label>
+          <button class="chip" type="button" data-act="blink">رمشة</button>
+        </div>
+      </div>
+      <label class="field"><span>ميلان الراس</span><output id="o_tilt"></output>
+        <input type="range" id="tilt" min="-15" max="15" step="1"></label>
+      <label class="field"><span>تكبير</span><output id="o_zoom"></output>
+        <input type="range" id="zoom" min="0.9" max="1.3" step="0.01"></label>
+    </section>
+
+    <section class="sec">
+      <h2>الصورة</h2>
+      <label class="field"><span>احمرار الخدود</span><output id="o_blush"></output>
+        <input type="range" id="blush" min="0" max="1" step="0.05"></label>
+      <label class="field"><span>الإضاءة</span><output id="o_bright"></output>
+        <input type="range" id="bright" min="0.8" max="1.2" step="0.01"></label>
+      <label class="field"><span>الألوان</span><output id="o_sat"></output>
+        <input type="range" id="sat" min="0.7" max="1.4" step="0.01"></label>
+      <label class="field"><span>دفا الصورة</span><output id="o_warm"></output>
+        <input type="range" id="warm" min="0" max="1" step="0.05"></label>
+    </section>
+
+    <section class="sec">
+      <h2>إكسسوارات</h2>
+      <label class="check"><input type="checkbox" id="bow"> فيونكة</label>
+      <label class="check"><input type="checkbox" id="flower"> وردة</label>
+      <label class="check"><input type="checkbox" id="crown"> تاج</label>
+      <label class="check"><input type="checkbox" id="sparkle"> نجوم لامعة</label>
+    </section>
+
+    <section class="sec">
+      <h2>الشكل</h2>
+      <label class="field"><span>الاسم</span>
+        <input type="text" id="name" maxlength="20" autocomplete="off"></label>
+      <div class="sw-group"><p>لون الخلفية</p><div class="sws" id="sw_bg"></div></div>
+    </section>
+
+    <div class="foot">
+      <button class="pill" type="button" id="reset">رجّع الافتراضي</button>
+    </div>
+  </aside>
+
+  <script src="doll.js"></script>
+  <script>
+  (function () {
+    var $ = function (id) { return document.getElementById(id); };
+    var doll = new PhotoDoll($('doll'), { interactive: true, pointer: true });
+    function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
+
+    /* ---------- فتح / قفل اللوحة ---------- */
+    var gear = $('gear'), drawer = $('drawer');
+    function setOpen(open) {
+      document.body.classList.toggle('open', open);
+      gear.setAttribute('aria-expanded', String(open));
+      drawer.setAttribute('aria-hidden', String(!open));
+      drawer.inert = !open;
+    }
+    gear.addEventListener('click', function () { setOpen(!document.body.classList.contains('open')); });
+    window.addEventListener('keydown', function (e) { if (e.key === 'Escape') setOpen(false); });
+
+    /* ---------- Sliders ---------- */
+    var ranges = ['tilt', 'zoom', 'blush', 'bright', 'sat', 'warm'];
+    ranges.forEach(function (k) {
+      $(k).addEventListener('input', function () {
+        var o = {}; o[k] = parseFloat($(k).value); doll.set(o);
+      });
+    });
+
+    /* ---------- Toggles ---------- */
+    ['follow', 'autoBlink', 'bow', 'flower', 'crown', 'sparkle'].forEach(function (k) {
+      $(k).addEventListener('change', function () {
+        var o = {}; o[k] = $(k).checked; doll.set(o);
+      });
+    });
+
+    /* ---------- الاسم ---------- */
+    $('name').addEventListener('input', function () {
+      doll.set({ name: $('name').value.trim() || 'دودو' });
+    });
+
+    /* ---------- الخلفية ---------- */
+    PhotoDoll.BGS.forEach(function (c, i) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'sw'; b.style.background = c.wall;
+      b.title = c.n; b.setAttribute('aria-label', c.n); b.dataset.i = i;
+      b.setAttribute('aria-pressed', 'false');
+      b.addEventListener('click', function () { doll.set({ bg: i }); });
+      $('sw_bg').appendChild(b);
+    });
+
+    /* ---------- الحركات ---------- */
+    document.querySelectorAll('[data-act]').forEach(function (b) {
+      b.addEventListener('click', function () { doll.play(b.dataset.act); });
+    });
+    document.querySelectorAll('.js-sleep').forEach(function (b) {
+      b.addEventListener('click', function () { doll.play('sleep'); });
+    });
+
+    /* ---------- لوحة اتجاه الراس ---------- */
+    var pad = $('pad'), dragging = false;
+    function padFrom(e) {
+      var r = pad.getBoundingClientRect();
+      doll.set({
+        lookX: clamp((e.clientX - r.left) / r.width * 2 - 1, -1, 1),
+        lookY: clamp((e.clientY - r.top) / r.height * 2 - 1, -1, 1),
+        follow: false
+      });
+    }
+    pad.addEventListener('pointerdown', function (e) { dragging = true; pad.setPointerCapture(e.pointerId); padFrom(e); });
+    pad.addEventListener('pointermove', function (e) { if (dragging) padFrom(e); });
+    pad.addEventListener('pointerup', function () { dragging = false; });
+    pad.addEventListener('pointercancel', function () { dragging = false; });
+    pad.addEventListener('keydown', function (e) {
+      var s = doll.state, d = 0.2, o = null;
+      if (e.key === 'ArrowLeft') o = { lookX: clamp(s.lookX - d, -1, 1) };
+      if (e.key === 'ArrowRight') o = { lookX: clamp(s.lookX + d, -1, 1) };
+      if (e.key === 'ArrowUp') o = { lookY: clamp(s.lookY - d, -1, 1) };
+      if (e.key === 'ArrowDown') o = { lookY: clamp(s.lookY + d, -1, 1) };
+      if (o) { e.preventDefault(); o.follow = false; doll.set(o); }
+    });
+
+    $('reset').addEventListener('click', function () { doll.reset(); });
+
+    /* ---------- مزامنة الواجهة مع الحالة ---------- */
+    function fmt(k, v) { return k === 'tilt' ? Math.round(v) + '°' : (+v).toFixed(2); }
+    function sync() {
+      var s = doll.state;
+      ranges.forEach(function (k) { $(k).value = s[k]; $('o_' + k).textContent = fmt(k, s[k]); });
+      ['follow', 'autoBlink', 'bow', 'flower', 'crown', 'sparkle'].forEach(function (k) { $(k).checked = !!s[k]; });
+      if (document.activeElement !== $('name')) $('name').value = s.name;
+      document.querySelectorAll('[data-name]').forEach(function (n) { n.textContent = s.name; });
+      document.title = s.name;
+      document.querySelectorAll('#sw_bg .sw').forEach(function (b) {
+        b.setAttribute('aria-pressed', String(+b.dataset.i === s.bg));
+      });
+      document.querySelectorAll('.js-sleep').forEach(function (b) {
+        b.setAttribute('aria-pressed', String(s.sleeping));
+        b.textContent = s.sleeping ? 'اصحي' : 'نامي';
+      });
+      $('knob').style.left = ((s.lookX + 1) / 2 * 100) + '%';
+      $('knob').style.top = ((s.lookY + 1) / 2 * 100) + '%';
+    }
+    doll.onState = sync;
+    sync();
+
+    /* ---------- اختصارات الكيبورد ---------- */
+    var keys = { y: 'nod', n: 'shake', g: 'giggle', k: 'kiss', o: 'wow', b: 'blink', s: 'sleep' };
+    window.addEventListener('keydown', function (e) {
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      var t = e.target;
+      if (t && t.tagName === 'INPUT' && t.type === 'text') return;
+      var a = keys[e.key.toLowerCase()];
+      if (a) doll.play(a);
+    });
+  })();
+  </script>
+</body>
+</html>
